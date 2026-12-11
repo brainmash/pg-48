@@ -1,0 +1,8 @@
+{
+  "id": "ixi_002",
+  "title": "Healthy brain · IXI002",
+  "source": "IXI dataset (CC BY-SA 3.0) · skull-stripped with HD-BET",
+  "sequences": {
+    "t1": "t1.nii.gz"
+  }
+}

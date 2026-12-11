@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <title>PG-48 · AI brain MRI explorer</title>
+    <script type="module" crossorigin src="./assets/index-DqK5N_88.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-xVpYW3aQ.css">
+  </head>
+  <body>
+    <main class="app">
+      <section class="stage" id="stage">
+        <canvas id="gl"></canvas>
+
+        <div id="empty" class="empty" hidden>
+          <strong>No cases exported yet.</strong>
+          <span>Export a real scan into <code>web/public/cases/</code> and list it in <code>index.json</code>.</span>
+        </div>
+
+        <!-- HUD: top left -->
+        <header class="hud hud-tl">
+          <div class="brand">PG-48</div>
+          <div class="mono dim tagline">AI brain MRI explorer</div>
+          <nav class="page-tabs mono" aria-label="Pages"></nav>
+          <label class="case-pick">
+            <span class="label">Case</span>
+            <select id="case-select" aria-label="Choose a case"></select>
+          </label>
+          <div id="case-source" class="mono dim small"></div>
+        </header>
+
+        <!-- HUD: top right readout -->
+        <aside class="hud hud-tr">
+          <div class="label">Readout</div>
+          <pre id="readout" class="mono small">—</pre>
+          <div id="anomaly-status" class="anomaly-status mono small"></div>
+        </aside>
+
+        <div id="scan-badge" class="scan-badge mono small" hidden>● SCANNING</div>
+        <div id="outline-badge" class="outline-badge mono" hidden></div>
+        <div id="hint" class="hint mono small"></div>
+
+        <!-- Bottom toolbar -->
+        <nav class="toolbar collapsed" id="toolbar" aria-label="Viewer controls">
+          <button type="button" id="toolbar-toggle" class="toolbar-toggle mono" aria-expanded="false" aria-controls="toolbar">
+            Controls ▴
+          </button>
+          <div class="row">
+            <div class="group keep">
+              <span class="label">View</span>
+              <div class="seg" id="views"></div>
+            </div>
+            <div class="group" data-only="3d">
+              <span class="label">Drag</span>
+              <div class="seg" id="modes"></div>
+            </div>
+            <div class="group" data-only="3d">
+              <span class="label">Cut style</span>
+              <div class="seg" id="cut-styles"></div>
+            </div>
+            <div class="group" data-only="3d">
+              <span class="label">Look</span>
+              <div class="seg" id="looks"></div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="group keep">
+              <span class="label">Sequence</span>
+              <div class="seg" id="sequences"></div>
+            </div>
+            <div class="group">
+              <span class="label">AI findings</span>
+              <div class="seg">
+                <button type="button" id="anomaly-toggle" class="toggle" aria-pressed="true" aria-label="Show AI findings">
+                  <span class="dot"></span><span class="toggle-text">On</span>
+                </button>
+                <button type="button" id="goto-tumour">Go to tumour</button>
+              </div>
+            </div>
+            <div class="group">
+              <span class="label">Motion</span>
+              <div class="seg">
+                <button type="button" id="scan-btn" aria-pressed="false">▶ Scan</button>
+                <button type="button" id="spin-btn" aria-pressed="false" data-only="3d">⟳ Spin</button>
+              </div>
+            </div>
+            <div class="group grow">
+              <span class="label" id="depth-label">Cut depth</span>
+              <input id="depth" type="range" min="0" max="1000" value="0" aria-labelledby="depth-label" />
+            </div>
+          </div>
+          <div class="row compare-row">
+            <div class="group">
+              <span class="label">Outline</span>
+              <div class="seg" id="outlines"></div>
+            </div>
+            <div class="group">
+              <span class="label">Compare region</span>
+              <div class="seg" id="compare-regions"></div>
+            </div>
+            <div class="group">
+              <span class="label">Explore differences</span>
+              <div class="seg">
+                <button type="button" id="blink-btn" aria-pressed="false" title="Flip between the AI's and the expert's outline">⇄ Blink</button>
+                <button type="button" id="miss-btn" title="Jump to the next place the AI missed tumour the expert marked">Next miss</button>
+                <button type="button" id="extra-btn" title="Jump to the next place the AI marked tumour the expert did not">Next extra</button>
+              </div>
+            </div>
+            <details class="group adjust">
+              <summary class="label">Adjust</summary>
+              <label class="mono small">brightness <input id="brightness" type="range" min="-100" max="100" value="0" /></label>
+              <label class="mono small">contrast <input id="contrast" type="range" min="-100" max="100" value="0" /></label>
+            </details>
+          </div>
+        </nav>
+      </section>
+
+      <!-- Other pages: drawn over the viewer, which keeps running underneath (see src/pages.ts) -->
+      <section class="page" data-page-section="results" hidden>
+        <header class="page-head">
+          <a class="brand" href="#/">PG-48</a>
+          <nav class="page-tabs mono" aria-label="Pages"></nav>
+        </header>
+        <div class="page-body" id="results-body"></div>
+      </section>
+      <section class="page" data-page-section="try" hidden>
+        <header class="page-head">
+          <a class="brand" href="#/">PG-48</a>
+          <nav class="page-tabs mono" aria-label="Pages"></nav>
+        </header>
+        <div class="page-body" id="try-body"></div>
+      </section>
+
+      <footer class="disclaimer">
+        PG-48 is an educational research demo. It is not a medical device and must not be used for diagnosis or
+        treatment decisions.
+      </footer>
+    </main>
+
+  </body>
+</html>

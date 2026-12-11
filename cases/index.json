@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "id": "ixi_002",
+      "title": "Healthy brain · IXI002",
+      "type": "healthy"
+    },
+    {
+      "id": "ixi_012",
+      "title": "Healthy brain · IXI012",
+      "type": "healthy"
+    }
+  ]
+}

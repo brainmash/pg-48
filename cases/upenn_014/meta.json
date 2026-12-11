@@ -1,0 +1,67 @@
+{
+  "id": "upenn_014",
+  "title": "Glioblastoma (UPENN-GBM)",
+  "source": "UPENN-GBM, The Cancer Imaging Archive (CC BY 4.0) · UPENN-GBM-00014_11",
+  "sequences": {
+    "t1": "t1.nii.gz",
+    "t1c": "t1c.nii.gz",
+    "t2": "t2.nii.gz",
+    "flair": "flair.nii.gz"
+  },
+  "gt": "gt.nii.gz",
+  "pred": "pred.nii.gz",
+  "meshes": {
+    "from": "pred",
+    "whole_tumour": "mesh_whole_tumour.gii",
+    "core": "mesh_core.gii",
+    "enhancing": "mesh_enhancing.gii",
+    "necrotic": "mesh_necrotic.gii"
+  },
+  "volumes_ml": {
+    "whole_tumour": 129.0,
+    "core": 42.1,
+    "enhancing": 32.4,
+    "necrotic": 9.7
+  },
+  "tumour_centre_vox": [
+    47.7,
+    122.4,
+    94.0
+  ],
+  "slices_with_tumour": {
+    "axial": [
+      61,
+      134
+    ]
+  },
+  "dice": {
+    "whole_tumour": 0.937,
+    "core": 0.929,
+    "enhancing": 0.813,
+    "necrotic": 0.594
+  },
+  "meshes_gt": {
+    "whole_tumour": "mesh_gt_whole_tumour.gii",
+    "core": "mesh_gt_core.gii",
+    "enhancing": "mesh_gt_enhancing.gii",
+    "necrotic": "mesh_gt_necrotic.gii"
+  },
+  "meshes_compare": {
+    "whole_tumour": {
+      "agree": "mesh_cmp_whole_tumour_agree.gii",
+      "extra": "mesh_cmp_whole_tumour_extra.gii",
+      "missed": "mesh_cmp_whole_tumour_missed.gii"
+    },
+    "core": {
+      "agree": "mesh_cmp_core_agree.gii",
+      "extra": "mesh_cmp_core_extra.gii",
+      "missed": "mesh_cmp_core_missed.gii"
+    },
+    "enhancing": {
+      "agree": "mesh_cmp_enhancing_agree.gii",
+      "extra": "mesh_cmp_enhancing_extra.gii",
+      "missed": "mesh_cmp_enhancing_missed.gii"
+    }
+  },
+  "model": "PG-48 SegResNet (epoch 95)"
+}

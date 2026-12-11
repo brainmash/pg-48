@@ -1,6 +1,11 @@
 {
   "cases": [
     {
+      "id": "upenn_014",
+      "title": "Glioblastoma (UPENN-GBM)",
+      "type": "tumour"
+    },
+    {
       "id": "ixi_002",
       "title": "Healthy brain · IXI002",
       "type": "healthy"

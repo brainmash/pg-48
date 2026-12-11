@@ -1,0 +1,1 @@
+import{t as e}from"./results-CZ58m7uv.js";var t=document.getElementById(`results-embed`);e(t,{embed:!0});var n=0,r=()=>{let e=Math.ceil(document.documentElement.scrollHeight);e!==n&&(n=e,window.parent?.postMessage({type:`embed-height`,height:e},`*`))};new ResizeObserver(r).observe(document.body),window.addEventListener(`load`,r);
